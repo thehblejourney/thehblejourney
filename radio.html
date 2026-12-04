@@ -434,7 +434,7 @@
           <div class="eyebrow">03 / ARTIST SUBMISSIONS</div>
           <h2 class="section-title">Your music deserves a chance to be heard.</h2>
           <p class="section-lead">Independent artists, producers and creators: introduce yourself and send a private listening link. HBLE will review submissions for future radio features. No artist is added automatically.</p>
-          <p class="section-lead">Please submit only original music that you own or have permission to share. Any broadcast or on-demand use requires appropriate authorization from all rights holders.</p>
+          <p class="section-lead">Please submit only original music for which you can authorize the uses described in the agreement below. HBLE may request additional rights documentation before playback.</p>
           <p class="radio-submission-policy">Only clean and edited song uploads submissions are permitted.</p>
         </div>
         <div class="form-card">
@@ -459,13 +459,16 @@
               </div>
               <div class="field full">
                 <label class="agreement" for="rights-check">
-                  <input id="rights-check" name="rights-confirmation" type="checkbox" value="confirmed" required>
-                  <span>I confirm I own or have permission to share this music for HBLE to review. I understand that separate written authorization may be required before public playback.</span>
+                  <input id="rights-check" name="rights-confirmation" type="checkbox" value="HBLE-RADIO-LICENSE-2026-12-03-v1 accepted" required>
+                  <span>I confirm that I am authorized by all applicable rights holders to grant HBLE Enterprises Inc. a non-exclusive, royalty-free license to review, host, reproduce as necessary, publicly perform and stream this recording and its underlying composition on HBLE Radio and HBLE.org, and to use excerpts, artist name and submitted promotional materials to promote the feature on official HBLE channels. I retain ownership of my music. This license does not authorize sales or public downloads unless separately agreed. I may withdraw permission for future use by contacting HBLE in writing. I confirm that I have obtained all necessary permissions for these uses and agree to these terms by checking this box and submitting my electronic signature.</span>
                 </label>
               </div>
-              <div class="field full"><button class="btn btn-gold" type="submit">Send Music for Review ↗</button></div>
+              <div class="field full"><label for="legal-signature">Legal name / electronic signature *</label><input id="legal-signature" name="legal-signature" required maxlength="180" autocomplete="name"></div>
+              <input type="hidden" name="agreement-version" value="HBLE-RADIO-LICENSE-2026-12-03-v1">
+              <div class="field full"><label class="agreement" for="download-check"><input id="download-check" name="download-authorization" type="checkbox" value="authorized"><span>Optional: I also authorize HBLE to offer this recording as a free public download on HBLE.org, subject to the same rights assurances. No sales are authorized.</span></label></div>
+              <div class="field full"><button class="btn btn-gold" type="submit">Agree &amp; Submit Music for Review ↗</button></div>
             </div>
-            <p class="fineprint">Submissions are reviewed; airplay is not guaranteed. We may contact you about rights and artist credits. See our <a href="policies.html#privacy">Privacy Policy</a>.</p>
+            <p class="fineprint">Submissions are reviewed; airplay is not guaranteed. Your signature and agreement version are recorded with your submission. We may contact you about rights and artist credits. See our <a href="policies.html#privacy">Privacy Policy</a>.</p>
           </form>
         </div>
       </div>
