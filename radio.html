@@ -575,7 +575,9 @@
       const heroStart=document.getElementById('start-radio-hero');
       function showSoundGate(){if(gate)gate.hidden=false;}
       function hideSoundGate(){if(gate)gate.hidden=true;}
-      let index=0;
+      const requestedTrack=new URLSearchParams(window.location.search).get("track");
+      let index=requestedTrack==="every-way"?tracks.findIndex(t=>t.title==="Every Way"):0;
+      if(index<0)index=0;
       let shuffle=false;
       let initialized=false;
       audio.volume=.8;
