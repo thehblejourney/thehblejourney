@@ -18,8 +18,8 @@ const seat=seats?.find(s=>s.user_id===user.id&&!s.bot)?.seat;
 if(!r||r.mode!=="private"||seat===undefined)return reply({error:"Access denied"},403);
 let {data:row,error}=await db.from("game_engine_private").select("engine,version").eq("room_id",room).maybeSingle();if(error)throw error;
 if(!row&&b.action==="start"){
-if(r.host_id!==user.id||r.status!=="waiting"||seats?.length!==6||seats.some(s=>s.bot||!s.user_id))return reply({error:"Six players and host required"},409);
-const g:any=newGame();g.misses=Array(6).fill(0);g.bots=Array(6).fill(false);g.seen=Array(6).fill(Date.now());g.deadline=Date.now()+7000;const opening=shuffle(deck(),rng).findIndex((c:any)=>c.r===11)%6;deal(g,rng,opening);
+if(r.host_id!==user.id||r.status!=="waiting"||seats?.length!==6||seats.some(s=>!s.bot&&!s.user_id))return reply({error:"Six occupied seats and host required"},409);
+const g:any=newGame();g.misses=Array(6).fill(0);g.bots=Array.from({length:6},(_,i)=>!!seats.find(s=>s.seat===i)?.bot);g.seen=Array(6).fill(Date.now());g.deadline=Date.now()+7000;const opening=shuffle(deck(),rng).findIndex((c:any)=>c.r===11)%6;deal(g,rng,opening);
 const {error:ie}=await db.from("game_engine_private").insert({room_id:room,engine:g,version:0});if(ie)return reply({error:"Game already starting; refresh"},409);
 row={engine:g,version:0};
 }
