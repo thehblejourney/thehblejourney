@@ -23,6 +23,7 @@ Deno.serve(async req=>{
  if(b.action==="me"){const {data,error}=await db.from("game_profiles").select("username").eq("user_id",uid).maybeSingle();if(error)throw error;return reply({username:data?.username??null});}
  if(b.action==="create"){const code=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");const {data,error}=await db.rpc("vip_create",{p_user:uid,p_code_hash:await hash(code)});if(error)throw error;return reply({room:data,code});}
  if(b.action==="join"){if(typeof b.code!=="string"||! /^[a-f0-9]{32}$/.test(b.code.trim().toLowerCase()))return reply({error:"Invalid invitation"},400);const {data,error}=await db.rpc("vip_join",{p_user:uid,p_code_hash:await hash(b.code.trim().toLowerCase()),p_watch:b.watch===true});if(error)return reply({error:"Room unavailable, full or access denied"},409);return reply({room:data});}
+ if(b.action==="fill"){const {error}=await db.rpc("vip_fill_bots",{p_user:uid,p_room:b.room});if(error)return reply({error:"Only the host can fill a waiting room"},403);return reply({ok:true});}
  if(b.action==="lobby"){if(typeof b.room!=="string"||! /^[a-f0-9-]{36}$/i.test(b.room))return reply({error:"Invalid room"},400);const {data,error}=await db.rpc("vip_lobby",{p_user:uid,p_room:b.room});if(error)return reply({error:"Room unavailable"},403);return reply(data);}
  return reply({error:"Unknown action"},400);
  }catch{return reply({error:"Request could not be completed"},400);}
