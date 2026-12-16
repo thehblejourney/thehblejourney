@@ -1,0 +1,32 @@
+/* CRAZY HEARTS — the shared Royal Table visual system.
+   Solo practice, VIP play and the Skybox use the same surface, seat and card styles.
+   Change the common look here rather than separately in the two game screens. */
+.royal-view{--royal-gold:#e8c477;--royal-ink:#100b13}
+.royal-view :is(#table,#arena,#skyTable).royal-felt{isolation:isolate;position:relative;container-type:size;border:5px solid #221719;border-radius:45% / 24%;background:radial-gradient(ellipse at 50% 38%,#a02c49 0,#66152f 42%,#310b20 82%);box-shadow:0 0 0 2px #fff0b0,0 0 0 7px #795022,0 0 0 9px #eac477,0 20px 48px #000,inset 0 0 60px #000b}
+.royal-view :is(#table,#arena,#skyTable).royal-felt:before{content:'';position:absolute;inset:12px;border:2px solid #e8c47766;border-radius:inherit;pointer-events:none;z-index:-1;background:repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 4px)}
+.royal-view :is(#table,#arena,#skyTable).royal-felt:after{content:'';position:absolute;inset:0;transform:none;background:url('/HBLE%20MASTER%20CROWN%20IMAGE.png') center center / 42% auto no-repeat;opacity:.32;pointer-events:none;z-index:-1;text-shadow:none}
+.royal-view :is(#table,#arena,#skyTable).royal-felt .seat{position:absolute;box-sizing:border-box;width:29%;max-width:170px;background:linear-gradient(145deg,#3c2934,#100b13 65%);border:1px solid var(--royal-gold);box-shadow:0 5px 12px #0009,inset 0 1px #fff2;border-radius:14px;padding:3px;z-index:1;color:#f5d58d;overflow-wrap:anywhere;text-align:center}
+.royal-view :is(#table,#arena,#skyTable).royal-felt .seat strong{display:block;white-space:normal;line-height:1.1;color:#f8dfaa}
+.royal-view :is(#table,#arena,#skyTable).royal-felt .seat.active{outline:2px solid #ffe5a0;box-shadow:0 0 18px #eac46b99}
+.royal-view .heart{color:#ff728d;text-shadow:0 0 8px #ff315d55}
+.royal-view .chip{display:inline-block;width:16px;height:16px;border:2px dotted #fff0b4;border-radius:50%;background:radial-gradient(circle,#ffe5a0 0,#c18a32 55%,#76501f 60%,#e8c477 80%);vertical-align:middle;margin:0 1px;box-shadow:0 1px 2px #000}
+.royal-view .meter{width:38px;height:34px!important;margin:2px auto;position:relative;border:0;background:#3c1425;clip-path:path('M19 33 C15 28 0 18 0 9 C0 -1 13 -3 19 7 C25 -3 38 -1 38 9 C38 18 23 28 19 33 Z');box-shadow:none}
+.royal-view .meter i{position:absolute;bottom:0;left:0;width:100%!important;background:linear-gradient(0deg,#d00038,#ff6988);transition:height .4s}
+.royal-view .meterLabel{font-size:11px;color:#f8c2cf;letter-spacing:.4px}
+.royal-view :is(#book,#skyBook).royal-book{position:absolute;inset:0;width:100%;height:100%;max-width:none;min-height:0;display:block;margin:0;padding:0;pointer-events:none;z-index:2}
+.royal-view :is(#book,#skyBook).royal-book .played{position:absolute;display:flex;flex-direction:column;justify-content:space-between;align-items:center;transform:translate(-50%,-50%);width:clamp(44px,min(12cqw,15cqh),84px);height:clamp(58px,min(17cqw,21cqh),112px);min-height:0;gap:0;border-radius:8px;background:linear-gradient(145deg,#fffdf3,#e9d8b5);border:1px solid #e5bf70;box-shadow:0 5px 10px #0008;overflow:hidden}
+.royal-view :is(#book,#skyBook).royal-book .played .card{display:flex;justify-content:center;align-items:center;flex:1;width:100%;min-width:0;min-height:0;font-size:clamp(22px,min(6cqw,7cqh),40px);padding:2px;opacity:1;border:0;background:none;box-shadow:none}
+.royal-view :is(#book,#skyBook).royal-book .tag{width:100%;background:linear-gradient(#34232b,#100b10);color:#f7d58c;border-top:1px solid #b38b4a;font-size:clamp(10px,2.2cqw,14px);padding:3px 1px;line-height:1.1;overflow-wrap:anywhere}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="0"]{left:50%;top:70%}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="1"]{left:32%;top:60%}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="2"]{left:32%;top:40%}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="3"]{left:50%;top:30%}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="4"]{left:68%;top:40%}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="5"]{left:68%;top:60%}
+.royal-view .card{font:bold 24px Georgia,serif;color:#171217;border:2px solid #c49a52;border-radius:8px;background:linear-gradient(135deg,#fffdf5,#f3e2bb);box-shadow:0 5px 9px #0009,inset 0 0 0 2px #fff9;transition:filter .15s,translate .15s}
+.royal-view .card.red{color:#ac1739}
+.royal-view .card:disabled{opacity:.54}
+.royal-view .card:not(:disabled):hover{translate:0 -4px;filter:brightness(1.08)}
+.royal-view :is(#hand,#skyHand).royal-hand{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px;border:1px solid #75552e;border-radius:15px;background:linear-gradient(#221720,#0e0b10);box-shadow:inset 0 0 15px #0008}
+.royal-view :is(#hand,#skyHand).royal-hand .card{display:grid;place-items:center;width:100%;max-width:none;min-width:0;min-height:0;height:auto;aspect-ratio:2/3;font-size:clamp(24px,4vmin,40px);margin:0;padding:2px}
+@media(prefers-reduced-motion:reduce){.royal-view *{transition:none!important}}
