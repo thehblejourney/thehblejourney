@@ -43,7 +43,7 @@ export function applyRoyalCard(el,c){
  if(!Number.isInteger(row)||!Number.isInteger(col)||col<0||col>12)return el;
  const rank=({11:'J',12:'Q',13:'K',14:'A'})[c.r]||String(c.r);
  const name=c.s==='J'?(c.r===16?'Big Joker':'Little Joker'):rank+glyph[c.s];
- el.setAttribute('aria-label',name);
+ el.setAttribute('aria-label',name);el.dataset.royalKey=c.s+':'+c.r;
  if(c.s!=='J'&&NUMBER_LAYOUTS[c.r])return numberFace(el,c,rank,name);
  el.classList.add('royal-card-art','royal-portrait-card');el.dataset.cardLabel=c.s==='J'?(c.r===16?'BIG':'LITTLE'):name;
  el.style.setProperty('--card-x',((col/3)*100)+'%');el.style.setProperty('--card-y',((row/4)*100)+'%');

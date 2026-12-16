@@ -152,3 +152,56 @@
 .royal-view :is(#book,#skyBook).royal-book .played .royal-number-card .royal-index-rank{font-size:clamp(8px,24cqw,18px)}
 .royal-view :is(#book,#skyBook).royal-book .played .royal-number-card .royal-index-suit{font-size:clamp(7px,18cqw,13px)}
 .royal-view .royal-portrait-card:disabled{opacity:.93!important}
+
+/* Signature IVORY deck — one cohesive finish with the approved illustrated
+   courts and aces, native-resolution suit marks and an understated gold frame. */
+.royal-view .royal-number-card{
+ --suit-ink:#211c23;--jewel-light:#55505a;--jewel-mid:#29242b;--jewel-dark:#0b090e;
+ background:radial-gradient(ellipse at 24% 12%,#fffef8c9,transparent 62%),linear-gradient(145deg,#fffdf5 0%,#f8efd7 45%,#fffdf6 70%,#e8d3a5 100%)!important;
+ color:var(--suit-ink)!important;border:2px solid #d1a14a!important;
+ box-shadow:0 4px 8px #0008,inset 0 0 0 1px #87571d,inset 0 0 0 3px #f1d28a!important;
+}
+.royal-view .royal-number-card.suit-h{--suit-ink:#9f1234;--jewel-light:#de4260;--jewel-mid:#b51235;--jewel-dark:#680a22}
+.royal-view .royal-number-card.suit-c{--suit-ink:#11573a;--jewel-light:#319963;--jewel-mid:#176444;--jewel-dark:#083826}
+.royal-view .royal-number-card.suit-d{--suit-ink:#6e227d;--jewel-light:#ae53bd;--jewel-mid:#782489;--jewel-dark:#43134d}
+.royal-view .royal-frame{inset:4.5%;border:1px solid #ad7b3677;box-shadow:inset 0 0 0 1px #fff5d6; border-radius:4px}
+.royal-view .royal-number-face:before{opacity:.055}
+.royal-view .royal-index{color:var(--suit-ink);text-shadow:none;min-width:18%}
+.royal-view .royal-index-rank{font-size:clamp(9px,24cqw,37px)}
+.royal-view .royal-index-suit{color:var(--suit-ink);font-size:clamp(7px,16cqw,24px)}
+.royal-view .royal-index-top{top:7%;left:7%}
+.royal-view .royal-index-bottom{bottom:7%;right:7%}
+.royal-view .royal-pips{inset:19% 18%}
+.royal-view .royal-pip{font-size:clamp(8px,25cqw,44px);-webkit-text-stroke:.3px #b88c4b;filter:drop-shadow(0 .5px .5px #6e472b35)}
+.royal-view .royal-number-card:is([data-rank="9"],[data-rank="10"]) .royal-pip{font-size:clamp(7px,21cqw,36px)}
+.royal-view .royal-ornament{color:#b78630;text-shadow:none}
+.royal-view .royal-card-art:after{background:#fff2d6ed;color:#24170f;border-color:#bd8c36;text-shadow:none;font-size:clamp(8px,min(2.6cqw,3cqh),13px)}
+/* Cards are always 2:3. The name is a separate caption, never part of the face.
+   The trick positions form two widely separated rows rather than overlapping. */
+.royal-view :is(#book,#skyBook).royal-book .played{
+ width:clamp(30px,min(12cqw,14cqh),84px)!important;height:auto!important;min-height:0!important;max-height:none!important;
+ display:flex!important;flex-direction:column;justify-content:flex-start;gap:2px;padding:0!important;
+ border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played .card{
+ display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:2/3!important;
+ margin:0!important;padding:0!important;border:1px solid #cba04d!important;border-radius:6px!important;
+ box-shadow:0 3px 7px #0008!important;opacity:1!important;pointer-events:none;
+}
+.royal-view :is(#book,#skyBook).royal-book .tag{
+ width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ flex:none;font-size:clamp(8px,2.6cqh,12px);line-height:1.2;padding:2px 1px;border:1px solid #a87a39;border-radius:3px;
+}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="0"]{left:50%!important;top:66%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="1"]{left:32%!important;top:66%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="2"]{left:32%!important;top:34%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="3"]{left:50%!important;top:34%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="4"]{left:68%!important;top:34%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="5"]{left:68%!important;top:66%!important}
+.royal-view :is(#book,#skyBook).royal-book .played.sliding{z-index:5;will-change:transform}
+.royal-view .royal-book .reference-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(40px,min(14cqw,20cqh),90px);height:auto!important;aspect-ratio:2/3!important;min-height:0!important}
+.royal-view :is(#hand,#skyHand).royal-hand{gap:clamp(5px,.75vmin,10px)!important;justify-items:center;align-items:start;padding:5px!important}
+.royal-view :is(#hand,#skyHand).royal-hand .card{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:2/3!important;flex:none!important}
+.royal-view #handPanel #hand.royal-hand .card{max-height:none!important;aspect-ratio:2/3!important}
+.royal-view #handPanel #hand.royal-hand .card:disabled{opacity:.94!important}
