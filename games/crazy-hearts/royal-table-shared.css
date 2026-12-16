@@ -194,14 +194,18 @@
  flex:none;font-size:clamp(8px,2.6cqh,12px);line-height:1.2;padding:2px 1px;border:1px solid #a87a39;border-radius:3px;
 }
 .royal-view :is(#book,#skyBook).royal-book .played[data-player="0"]{left:50%!important;top:66%!important}
-.royal-view :is(#book,#skyBook).royal-book .played[data-player="1"]{left:32%!important;top:66%!important}
-.royal-view :is(#book,#skyBook).royal-book .played[data-player="2"]{left:32%!important;top:34%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="1"]{left:35%!important;top:66%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="2"]{left:35%!important;top:34%!important}
 .royal-view :is(#book,#skyBook).royal-book .played[data-player="3"]{left:50%!important;top:34%!important}
-.royal-view :is(#book,#skyBook).royal-book .played[data-player="4"]{left:68%!important;top:34%!important}
-.royal-view :is(#book,#skyBook).royal-book .played[data-player="5"]{left:68%!important;top:66%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="4"]{left:65%!important;top:34%!important}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="5"]{left:65%!important;top:66%!important}
 .royal-view :is(#book,#skyBook).royal-book .played.sliding{z-index:5;will-change:transform}
 .royal-view .royal-book .reference-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(40px,min(14cqw,20cqh),90px);height:auto!important;aspect-ratio:2/3!important;min-height:0!important}
 .royal-view :is(#hand,#skyHand).royal-hand{gap:clamp(5px,.75vmin,10px)!important;justify-items:center;align-items:start;padding:5px!important}
 .royal-view :is(#hand,#skyHand).royal-hand .card{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:2/3!important;flex:none!important}
 .royal-view #handPanel #hand.royal-hand .card{max-height:none!important;aspect-ratio:2/3!important}
 .royal-view #handPanel #hand.royal-hand .card:disabled{opacity:.94!important}
+
+/* Keep the card lanes clear of the seat panels, even with long usernames. */
+.royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="1"],.seat[data-position="2"],#seats>.seat:nth-child(2),#seats>.seat:nth-child(3)){left:4%!important;right:auto!important}
+.royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="4"],.seat[data-position="5"],#seats>.seat:nth-child(5),#seats>.seat:nth-child(6)){right:4%!important;left:auto!important}
