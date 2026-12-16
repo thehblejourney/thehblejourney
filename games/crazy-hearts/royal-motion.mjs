@@ -14,11 +14,19 @@ export function slideRoyalCard(target,origin,delay=0){
  let delta={x:dx,y:dy};
  if(tr!=='none'&&typeof DOMMatrixReadOnly!=='undefined')delta=localDelta(dx,dy,new DOMMatrixReadOnly(tr));
  target.classList.add('sliding');
+ const duration=720,direction=delta.x>=0?1:-1;
  const animation=target.animate([
   {transform:'translate(-50%,-50%) translate('+delta.x+'px,'+delta.y+'px)',filter:'drop-shadow(0 8px 8px #0008)'},
   {transform:'translate(-50%,-50%) translate(0px,0px)',filter:'drop-shadow(0 1px 2px #0003)'}
- ],{duration:630,delay,easing:'cubic-bezier(.17,.7,.25,1)',fill:'backwards'});
- animation.onfinish=animation.oncancel=()=>target.classList.remove('sliding');
+ ],{duration,delay,easing:'cubic-bezier(.17,.7,.25,1)',fill:'backwards'});
+ // The card itself spins in the plane of the felt; its seat caption appears
+ // only after the card settles. A full turn preserves the upright orientation.
+ const spin=face!==target&&face.animate?face.animate([
+  {transform:'rotate(0deg)'},
+  {transform:'rotate('+(direction*360)+'deg)'}
+ ],{duration,delay,easing:'cubic-bezier(.21,.45,.31,1)',fill:'backwards'}):null;
+ const cleanup=()=>{target.classList.remove('sliding');if(spin?.playState==='running'||spin?.playState==='pending')spin.cancel()};
+ animation.onfinish=animation.oncancel=cleanup;
  return animation;
 }
 export function syncRoyalBook(container,played,relative,makeCard,playerLabel,originFor){

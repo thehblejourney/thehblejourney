@@ -65,7 +65,7 @@
 /* High-quality, high-density sprite of the approved court portraits and Aces. */
 .royal-view .royal-card-art,.royal-view :is(#book,#skyBook).royal-book .royal-card-art{
  position:relative;overflow:hidden;box-sizing:border-box;
- background-image:url('./assets/hble-royal-portraits.webp')!important;
+ background-image:url('./assets/hble-royal-portraits-white.webp')!important;
  background-repeat:no-repeat!important;background-size:400% 500%!important;
  background-position:var(--card-x) var(--card-y)!important;
  color:transparent!important;font-size:0!important;text-shadow:none!important;padding:0!important;
@@ -209,3 +209,7 @@
 /* Keep the card lanes clear of the seat panels, even with long usernames. */
 .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="1"],.seat[data-position="2"],#seats>.seat:nth-child(2),#seats>.seat:nth-child(3)){left:4%!important;right:auto!important}
 .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="4"],.seat[data-position="5"],#seats>.seat:nth-child(5),#seats>.seat:nth-child(6)){right:4%!important;left:auto!important}
+
+/* During a play, the card spins independently of the nameplate. */
+.royal-view :is(#book,#skyBook).royal-book .played.sliding .card{transform-origin:center;will-change:transform}
+.royal-view :is(#book,#skyBook).royal-book .played.sliding .tag{opacity:0}
