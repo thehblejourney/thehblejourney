@@ -221,3 +221,80 @@
 /* During a play, the card spins independently of the nameplate. */
 .royal-view :is(#book,#skyBook).royal-book .played.sliding .card{transform-origin:center;will-change:transform}
 .royal-view :is(#book,#skyBook).royal-book .played.sliding .tag{opacity:0}
+
+/* THE ROYAL STAR — Bleezy's approved six-card layout.
+   The six cards fit around the same open center at all sizes. Card faces
+   remain 2:3, with outer nameplates horizontal and separate from the art.
+   The diagonal offsets are derived from adjoining 45-degree card corners. */
+.royal-view :is(#table,#arena,#skyTable).royal-felt{
+ --star-card-w:clamp(23px,min(12.4cqh,13.4cqw),100px);
+}
+@media (orientation:landscape) and (max-height:380px),(orientation:portrait) and (max-width:380px){
+ .royal-view :is(#table,#arena,#skyTable).royal-felt{--star-card-w:clamp(20px,min(11.5cqh,13.4cqw),100px)}
+}
+.royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="0"],#seats>.seat:nth-child(1)){bottom:3%!important}
+.royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="3"],#seats>.seat:nth-child(4)){top:3%!important}
+.royal-view :is(#table,#arena,#skyTable).royal-felt .royal-table-brand{
+ position:absolute;inset:0;left:0;top:0;transform:none;width:100%;height:100%;
+ display:block;pointer-events:none;z-index:0;
+}
+.royal-view :is(#table,#arena,#skyTable).royal-felt .royal-table-brand img{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:calc(2.42 * var(--star-card-w));height:auto;max-width:none;max-height:none;
+ opacity:1;filter:drop-shadow(0 2px 3px #1b080bdd);
+}
+.royal-view :is(#table,#arena,#skyTable).royal-felt .royal-star-word{
+ position:absolute;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;
+ font:bold clamp(9px,min(4.8cqh,4.5cqw,calc((50cqw - 2.4 * var(--star-card-w)) / 4.6)),46px)/1.07 Georgia,"Times New Roman",serif;
+ letter-spacing:.015em;color:#f5cf6b;opacity:1;
+ background:linear-gradient(180deg,#fff1a8 0%,#e5ad36 28%,#ffdf7d 45%,#9b590f 57%,#ffe196 83%,#bd7620 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ -webkit-text-stroke:.25px #e9b850;text-shadow:none;filter:drop-shadow(0 2px 2px #21060bb0);
+}
+.royal-view .royal-star-left{left:2%;right:calc(50% + 2.32 * var(--star-card-w))}
+.royal-view .royal-star-right{right:2%;left:calc(50% + 2.32 * var(--star-card-w))}
+.royal-view :is(#book,#skyBook).royal-book .played{
+ --star-angle:0deg;--star-label-gap:2px;
+ width:var(--star-card-w)!important;height:calc(1.5 * var(--star-card-w))!important;
+ max-height:none!important;min-height:0!important;display:block!important;
+ overflow:visible!important;padding:0!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played .card{
+ transform:rotate(var(--star-angle));transform-origin:center;
+ border-radius:4px!important;box-shadow:0 3px 6px #0009!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="0"]{
+ left:50%!important;top:calc(50% + 1.44 * var(--star-card-w))!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="1"]{
+ --star-angle:45deg;--star-label-gap:calc(.14 * var(--star-card-w) + 2px);
+ left:calc(50% - 1.37 * var(--star-card-w))!important;top:calc(50% + .87 * var(--star-card-w))!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="2"]{
+ --star-angle:-45deg;--star-label-gap:calc(.14 * var(--star-card-w) + 2px);
+ left:calc(50% - 1.37 * var(--star-card-w))!important;top:calc(50% - .87 * var(--star-card-w))!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="3"]{
+ left:50%!important;top:calc(50% - 1.44 * var(--star-card-w))!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="4"]{
+ --star-angle:45deg;--star-label-gap:calc(.14 * var(--star-card-w) + 2px);
+ left:calc(50% + 1.37 * var(--star-card-w))!important;top:calc(50% - .87 * var(--star-card-w))!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played[data-player="5"]{
+ --star-angle:-45deg;--star-label-gap:calc(.14 * var(--star-card-w) + 2px);
+ left:calc(50% + 1.37 * var(--star-card-w))!important;top:calc(50% + .87 * var(--star-card-w))!important;
+}
+.royal-view :is(#book,#skyBook).royal-book .played .tag{
+ position:absolute;left:50%;top:calc(100% + var(--star-label-gap));bottom:auto;
+ transform:translateX(-50%);width:max-content;min-width:70%;max-width:calc(1.35 * var(--star-card-w));
+ font-size:clamp(7px,2.6cqh,11px);line-height:1.15;padding:2px 3px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.royal-view :is(#book,#skyBook).royal-book .played:is([data-player="2"],[data-player="3"],[data-player="4"]) .tag{
+ bottom:calc(100% + var(--star-label-gap));top:auto;
+}
+/* The initial deal prompt is below, rather than over, the new centerpiece. */
+.royal-view #table:has(#controls:not(:empty)):not(:has(.played)):not(:has(.reference-card)) #controls{
+ position:absolute;left:50%;top:calc(50% + .85 * var(--star-card-w));transform:translateX(-50%);margin:0;z-index:4;
+}

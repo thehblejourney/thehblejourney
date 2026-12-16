@@ -52,5 +52,5 @@ export function applyRoyalCard(el,c){
 export function royalBrand(){
  const wrap=document.createElement('div');wrap.className='royal-table-brand';wrap.setAttribute('aria-hidden','true');
  const img=document.createElement('img');img.src='/HBLE%20MASTER%20CROWN%20IMAGE.png';img.alt='';
- const title=document.createElement('span');title.textContent='CRAZY HEARTS';wrap.append(img,title);return wrap;
+ const left=document.createElement('span');left.className='royal-star-word royal-star-left';left.textContent='CRAZY';const right=document.createElement('span');right.className='royal-star-word royal-star-right';right.textContent='HEARTS';wrap.append(left,img,right);return wrap;
 }
