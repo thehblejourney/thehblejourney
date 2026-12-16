@@ -204,7 +204,15 @@
 .royal-view :is(#hand,#skyHand).royal-hand{gap:clamp(5px,.75vmin,10px)!important;justify-items:center;align-items:start;padding:5px!important}
 .royal-view :is(#hand,#skyHand).royal-hand .card{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:2/3!important;flex:none!important}
 .royal-view #handPanel #hand.royal-hand .card{max-height:none!important;aspect-ratio:2/3!important}
-.royal-view #handPanel #hand.royal-hand .card:disabled{opacity:.94!important}
+/* Darken cards the game has marked unplayable, without changing their dimensions
+   or washing out their artwork. Cards already on the felt stay fully lit. */
+.royal-view #handPanel #hand.royal-hand button.card:disabled{
+ opacity:1!important;filter:brightness(.43) saturate(.65)!important;
+ cursor:not-allowed;translate:none!important;
+}
+.royal-view #handPanel #hand.royal-hand button.card:not(:disabled){
+ opacity:1!important;
+}
 
 /* Keep the card lanes clear of the seat panels, even with long usernames. */
 .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="1"],.seat[data-position="2"],#seats>.seat:nth-child(2),#seats>.seat:nth-child(3)){left:4%!important;right:auto!important}
