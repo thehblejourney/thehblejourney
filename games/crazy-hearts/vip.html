@@ -76,7 +76,68 @@ body.in-match #match{box-shadow:none}
 @media(orientation:landscape) and (max-height:580px){main{width:min(100%,1040px);padding:12px 22px}.vip-nav{margin-bottom:8px;padding-bottom:4px}.vip-nav a{min-height:32px}.vip-title{font-size:clamp(34px,9vh,56px)}.vip-header{margin-bottom:10px}.vip-divider{margin:5px auto}.vip-note{font-size:11px}#rooms,#auth,#profile{padding:12px;margin-bottom:0}#rooms .room-header{margin-bottom:8px}.room-option{padding:12px;gap:7px}.room-option p{font-size:13px}.room-option h3{font-size:22px}.host-option .host-art{min-height:42px}.host-art span{width:39px;height:51px;font-size:29px}#rooms #create,#join button[type=submit]{min-height:44px;font-size:16px}input:not([type=checkbox]){min-height:44px;margin:4px 0 5px}.join-check{margin:0 0 4px!important}#join .join-check{min-height:31px}#status{margin-bottom:6px;padding:5px 10px}}
 @media(orientation:landscape) and (min-width:570px) and (max-width:620px){.room-options{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style><main><header class="vip-header"><nav class="vip-nav" aria-label="Crazy Hearts navigation"><a href="./menu.html">← Main menu</a><span class="vip-brand">HBLE GAMES · CRAZY HEARTS</span></nav><h1 class="vip-title">THE VIP ROOM</h1><div class="vip-divider" aria-hidden="true">♠</div><p class="vip-note">PRIVATE BETA · Experimental gameplay. No purchases or prizes.</p></header><p id="status" role="status"></p><section id="auth"><h2>Enter the VIP Room</h2><form id="login"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="Your email address"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Your password"></label><button type="submit">SIGN IN</button><div class="auth-actions"><button type="button" id="register">Register</button><button type="button" id="resend">Resend verification</button></div></form></section><section id="profile" hidden><h2>Set your player name</h2><form id="profileForm"><label>Choose your username<input id="username" required pattern="[A-Za-z0-9_]{3,24}" maxlength="24"></label><button>Save username</button></form></section><section id="rooms" hidden><div class="room-header"><h2 id="welcome"></h2><button id="logout" type="button">Sign out</button></div><div class="room-options"><div class="room-option host-option"><div><h3>Host a private table</h3><p>Invite your own players and control who can watch.</p></div><div class="host-art" aria-hidden="true"><span>♠</span><span>♣</span><span>♥</span></div><button id="create" type="button">Create VIP room</button></div><div class="room-option"><div><h3>Join a private table</h3><p>Enter the invitation code from your host.</p></div><form id="join"><label>Invitation code<input id="code" required maxlength="32" placeholder="Enter code" autocomplete="off" spellcheck="false"></label><label class="join-check"><input type="checkbox" id="watch"> Join as spectator</label><button type="submit">Join room</button></form></div></div></section><section id="lobby" hidden><h2>Championship lobby</h2><p id="invite"></p><p id="count"></p><div id="skySettings" hidden><label><input type="checkbox" id="skyEnabled" style="width:auto"> Allow spectators</label> <label><input type="checkbox" id="skyHands" style="width:auto"> Allow live hand viewing</label><button id="skySave">Save Skybox permissions</button></div><section id="skybox" hidden><h2>THE SKYBOX</h2><p id="skyStatus"></p><div id="skyTable"></div><h3 id="skyHandTitle">Select a player</h3><div id="skyHand"></div><button id="skyExit">Exit Skybox</button></section><div id="seats"></div><button id="fill" hidden>Fill empty seats with bots</button><button id="start" hidden>Start championship</button><section id="match" hidden><h2 id="phase"></h2><p id="timer"></p><div id="arena"><div class="seat" id="pos0"></div><div class="seat" id="pos1"></div><div class="seat" id="pos2"></div><div id="book"></div><div id="bookWinner" aria-live="polite"></div><div class="seat" id="pos3"></div><div class="seat" id="pos4"></div><div class="seat" id="pos5"></div></div><p id="scores"></p><h3>Your hand</h3><div id="hand"></div><button id="higher" hidden>Higher</button><button id="lower" hidden>Lower</button><button id="leave">Leave table</button></section></section></main><script type="module">
+</style><style>
+/* VIP artwork and room controls share the entrance screen. */
+.vip-artwork{margin:0;min-width:0;overflow:hidden;line-height:0;background:#090606;border:2px solid #c89b48;border-radius:14px;box-shadow:0 14px 40px #000b,0 0 30px #c58b2e29}
+.vip-artwork img{display:block;width:100%;height:auto;aspect-ratio:1721 / 914;object-fit:contain}
+.vip-header{margin:0}
+.vip-header .vip-nav{margin-bottom:8px}
+.vip-header .vip-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vip-header .vip-divider{display:none}
+.vip-header .vip-note{font-size:12px;margin:0 0 4px;text-align:center}
+main{width:min(100%,1440px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:14px 20px}
+.vip-header,#status,#lobby{grid-column:1/-1}
+.vip-artwork{grid-column:1;grid-row:3}
+#auth,#profile,#rooms{grid-column:2;grid-row:3;width:100%;max-width:none;margin:0}
+#status{grid-row:2;margin:0}
+.room-options{grid-template-columns:1fr;gap:12px}
+.room-option{padding:15px;gap:8px}
+.host-option .host-art{display:none}
+.room-option h3{font-size:clamp(20px,2.4vw,27px)}
+#rooms .room-header{margin-bottom:15px}
+#rooms #welcome{font-size:clamp(20px,2.6vw,30px)!important}
+#rooms #create,#join button[type=submit]{min-height:50px}
+#join input:not([type=checkbox]){margin-bottom:6px}
+#join .join-check{margin-bottom:4px}
+#lobby{margin:0}
+main:has(#lobby:not([hidden])){display:block;max-width:1050px}
+main:has(#lobby:not([hidden])) .vip-artwork{display:none}
+main:has(#lobby:not([hidden])) .vip-header{margin-bottom:12px}
+main:has(#lobby:not([hidden])) .vip-note{margin-bottom:10px}
+main:has(#lobby:not([hidden])) #rooms{margin-bottom:14px}
+main:has(#lobby:not([hidden])) .room-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.in-match .vip-artwork{display:none}
+@media(max-width:650px) and (orientation:portrait){
+ main{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+ .vip-artwork{width:100%;border-radius:10px}
+ .vip-header .vip-nav{margin-bottom:4px}
+ #auth,#profile,#rooms{margin:0}
+ main:has(#lobby:not([hidden])) .room-options{grid-template-columns:1fr}
+}
+@media(orientation:landscape) and (max-height:580px){
+ main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:7px 12px;padding:8px 14px}
+ .vip-header .vip-nav{margin:0 0 2px;padding:0 0 2px}
+ .vip-header .vip-note{font-size:10px;margin:0}
+ .vip-artwork{border-radius:9px}
+ #auth,#profile,#rooms{padding:10px}
+ #rooms .room-header{margin:0 0 6px}
+ #rooms #welcome{font-size:20px!important}
+ #logout{font-size:12px;min-height:32px;padding:5px 9px}
+ .room-options{gap:6px}
+ .room-option{padding:8px;gap:5px}
+ .room-option h3{font-size:19px}
+ .room-option p{display:none}
+ #rooms #create,#join button[type=submit]{min-height:42px;padding:8px;font-size:15px}
+ #join label{font-size:13px}
+ #join input:not([type=checkbox]){min-height:40px;padding:8px 11px;font-size:16px;margin:3px 0}
+ #join .join-check{min-height:30px;margin:0 0 3px!important}
+ #auth h2,#profile h2{margin-bottom:7px;font-size:22px}
+ #login,#profileForm{gap:5px}
+ #login input:not([type=checkbox]),#profileForm input:not([type=checkbox]){min-height:42px;padding:8px 12px;margin:3px 0}
+ #login button[type=submit],#profileForm button{min-height:42px;padding:8px;font-size:16px}
+ #login .auth-actions button{min-height:37px;font-size:13px;padding:7px}
+}
+</style><main><header class="vip-header"><nav class="vip-nav" aria-label="Crazy Hearts navigation"><a href="./menu.html">← Main menu</a><span class="vip-brand">HBLE GAMES · CRAZY HEARTS</span></nav><h1 class="vip-title">THE VIP ROOM</h1><div class="vip-divider" aria-hidden="true">♠</div><p class="vip-note">PRIVATE BETA · Experimental gameplay. No purchases or prizes.</p></header><p id="status" role="status"></p><figure class="vip-artwork"><img src="./Crazy-Hearts-VIP-Room.png" width="1721" height="914" alt="HBLE Crazy Hearts: The Royal Table — The VIP Room" fetchpriority="high"></figure><section id="auth"><h2>Enter the VIP Room</h2><form id="login"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="Your email address"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Your password"></label><button type="submit">SIGN IN</button><div class="auth-actions"><button type="button" id="register">Register</button><button type="button" id="resend">Resend verification</button></div></form></section><section id="profile" hidden><h2>Set your player name</h2><form id="profileForm"><label>Choose your username<input id="username" required pattern="[A-Za-z0-9_]{3,24}" maxlength="24"></label><button>Save username</button></form></section><section id="rooms" hidden><div class="room-header"><h2 id="welcome"></h2><button id="logout" type="button">Sign out</button></div><div class="room-options"><div class="room-option host-option"><div><h3>Host a private table</h3><p>Invite your own players and control who can watch.</p></div><div class="host-art" aria-hidden="true"><span>♠</span><span>♣</span><span>♥</span></div><button id="create" type="button">Create VIP room</button></div><div class="room-option"><div><h3>Join a private table</h3><p>Enter the invitation code from your host.</p></div><form id="join"><label>Invitation code<input id="code" required maxlength="32" placeholder="Enter code" autocomplete="off" spellcheck="false"></label><label class="join-check"><input type="checkbox" id="watch"> Join as spectator</label><button type="submit">Join room</button></form></div></div></section><section id="lobby" hidden><h2>Championship lobby</h2><p id="invite"></p><p id="count"></p><div id="skySettings" hidden><label><input type="checkbox" id="skyEnabled" style="width:auto"> Allow spectators</label> <label><input type="checkbox" id="skyHands" style="width:auto"> Allow live hand viewing</label><button id="skySave">Save Skybox permissions</button></div><section id="skybox" hidden><h2>THE SKYBOX</h2><p id="skyStatus"></p><div id="skyTable"></div><h3 id="skyHandTitle">Select a player</h3><div id="skyHand"></div><button id="skyExit">Exit Skybox</button></section><div id="seats"></div><button id="fill" hidden>Fill empty seats with bots</button><button id="start" hidden>Start championship</button><section id="match" hidden><h2 id="phase"></h2><p id="timer"></p><div id="arena"><div class="seat" id="pos0"></div><div class="seat" id="pos1"></div><div class="seat" id="pos2"></div><div id="book"></div><div id="bookWinner" aria-live="polite"></div><div class="seat" id="pos3"></div><div class="seat" id="pos4"></div><div class="seat" id="pos5"></div></div><p id="scores"></p><h3>Your hand</h3><div id="hand"></div><button id="higher" hidden>Higher</button><button id="lower" hidden>Lower</button><button id="leave">Leave table</button></section></section></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 const db=createClient('https://ajwvwnhbimuvaboiutlj.supabase.co','sb_publishable_4HDk3lDQoEorL5pUy5lVHA_qQdb4PNJ');const e=id=>document.getElementById(id);let room=null,poll=null,busy=false,match=null,host=false,names=[],clockOffset=0;
 let resumeKey=null,watching=false,skySeat=null,settingsRoom=null;const status=s=>e('status').textContent=s;
