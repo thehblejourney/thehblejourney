@@ -56,3 +56,24 @@
  .royal-view :is(#book,#skyBook).royal-book .played[data-player="4"]{left:68%;top:36%}
  .royal-view :is(#book,#skyBook).royal-book .played[data-player="5"]{left:68%;top:64%}
 }
+
+/* Royal identity on felt, below the approved HBLE crown. */
+.royal-view :is(#table,#arena,#skyTable).royal-felt:after{content:none!important;background:none!important}
+.royal-view .royal-table-brand{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);width:52%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqh;pointer-events:none}
+.royal-view .royal-table-brand img{width:75%;max-height:34cqh;object-fit:contain;opacity:.5;filter:drop-shadow(0 2px 3px #1c080c)}
+.royal-view .royal-table-brand span{font:bold clamp(14px,min(4.6cqw,7cqh),36px)/1.05 Georgia,serif;letter-spacing:.06em;color:#e8c477;text-shadow:0 2px 3px #3b0d1b;white-space:nowrap;opacity:.82}
+/* Approved full-deck sprite. The small rank/suit marker preserves game
+   legibility even where the original illustration's pips are stylized. */
+.royal-view .royal-card-art,.royal-view :is(#book,#skyBook).royal-book .royal-card-art{
+ position:relative;overflow:hidden;box-sizing:border-box;
+ background-image:url('./assets/hble-approved-deck.webp')!important;
+ background-repeat:no-repeat!important;background-size:1300% 500%!important;
+ background-position:var(--card-x) var(--card-y)!important;
+ color:transparent!important;font-size:0!important;text-shadow:none!important;padding:0!important;
+ border-color:#ebc876!important;background-color:#100b13!important;
+}
+.royal-view .royal-card-art:after{content:attr(data-card-label);position:absolute;right:3%;bottom:3%;z-index:1;padding:1px 3px;border-radius:3px;background:#100b13ee;border:1px solid #e4bd67;color:#ffe7a2;font:bold clamp(9px,min(3.2cqw,3.6cqh),17px)/1.1 Georgia,serif;white-space:nowrap;text-shadow:none;pointer-events:none}
+.royal-view .royal-card-art:disabled{opacity:.85!important}
+.royal-view .royal-card-art:not(:disabled):hover{filter:brightness(1.08)}
+.royal-view .royal-card-art:focus-visible{outline:2px solid #fff0b5;outline-offset:2px}
+.royal-view :is(#book,#skyBook).royal-book .played .royal-card-art{border:0!important;border-radius:5px 5px 0 0;min-height:0;flex:1}
