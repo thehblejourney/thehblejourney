@@ -298,3 +298,105 @@
 .royal-view #table:has(#controls:not(:empty)):not(:has(.played)):not(:has(.reference-card)) #controls{
  position:absolute;left:50%;top:calc(50% + .85 * var(--star-card-w));transform:translateX(-50%);margin:0;z-index:4;
 }
+
+/* Landscape layout: separate, content-sized IQ and height-bounded hand.
+   Both panels live in flow; long IQ values never take over the card area. */
+:is(main.solo-layout,#match.royal-view) #iq{
+ box-sizing:border-box;min-width:0;margin:0!important;padding:clamp(4px,calc(var(--land-h)*.012),9px)!important;
+ border:1.5px solid #e8c477!important;border-radius:10px;background:linear-gradient(135deg,#35202b,#100b13)!important;
+ box-shadow:inset 0 0 18px #d5ae5922,0 3px 12px #000;
+ font:clamp(10px,calc(var(--land-h)*.025),17px)/1.15 system-ui,sans-serif;text-align:center;
+}
+:is(main.solo-layout,#match.royal-view) #iq small{
+ display:block;font-size:clamp(10px,calc(var(--land-h)*.033),18px);line-height:1.05;
+ font-weight:800;letter-spacing:.055em;white-space:nowrap
+}
+:is(main.solo-layout,#match.royal-view) #iq .iq-stats{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:3px 0;align-items:start;
+}
+:is(main.solo-layout,#match.royal-view) #iq .iq-stats>div{min-width:0;overflow-wrap:anywhere}
+:is(main.solo-layout,#match.royal-view) #iq strong{
+ display:flex;justify-content:center;align-items:center;min-height:clamp(20px,calc(var(--land-h)*.064),42px);
+ font-size:clamp(17px,calc(var(--land-h)*.055),36px);font-weight:800;line-height:1.05;color:#ffe1a0;overflow-wrap:anywhere
+}
+:is(main.solo-layout,#match.royal-view) #iq strong.long-value{
+ font-size:clamp(11px,calc(var(--land-h)*.031),20px);line-height:1.1;text-wrap:balance
+}
+:is(main.solo-layout,#match.royal-view) #iqnote{
+ display:block;color:#c6b18b;font-size:clamp(8px,calc(var(--land-h)*.017),11px)!important;line-height:1.1
+}
+:is(main.solo-layout,#match.royal-view) #handPanel{
+ position:static!important;transform:none!important;display:grid!important;grid-template-rows:auto minmax(0,1fr);
+ align-items:stretch;justify-content:stretch;min-width:0;min-height:0;width:100%!important;margin:0!important;padding:0!important;
+ container-type:size;overflow:visible;
+}
+:is(main.solo-layout,#match.royal-view) #handPanel h3{
+ font:bold clamp(10px,calc(var(--land-h)*.032),19px)/1.1 Georgia,serif;letter-spacing:.13em;text-align:center;margin:0 0 3px!important;
+}
+:is(main.solo-layout,#match.royal-view) #handPanel #hand.royal-hand{
+ --hand-gap:clamp(3px,calc(var(--land-h)*.008),8px);
+ --hand-w:min(calc((100cqw - 10px - 3 * var(--hand-gap))/4),calc((100cqh - clamp(10px,calc(var(--land-h)*.032),19px) - 15px - var(--hand-gap))/3));
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0;
+ margin:0!important;padding:4px!important;display:grid!important;
+ grid-template-columns:repeat(4,max(1px,var(--hand-w)))!important;grid-auto-rows:calc(1.5 * max(1px,var(--hand-w)));
+ gap:var(--hand-gap)!important;align-content:center;justify-content:center;align-items:center;
+ overflow:hidden
+}
+:is(main.solo-layout,#match.royal-view) #handPanel #hand.royal-hand .card{
+ box-sizing:border-box;width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:2/3!important;margin:0!important;
+}
+:is(main.solo-layout,#match.royal-view) #handPanel #hand.royal-hand .card:not(:disabled):hover{translate:none;filter:brightness(1.08)}
+/* In the Royal Star, player panels occupy their own perimeter, and the
+   top/bottom card labels sit beside the vertical cards, not over the seats. */
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt{--star-card-w:clamp(18px,min(15cqh,11cqw),100px)}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt .seat{
+ width:24%;max-width:180px;border-radius:clamp(7px,3cqh,14px);padding:clamp(3px,1.3cqh,8px) clamp(3px,1.2cqh,7px);
+ padding-right:clamp(31px,12cqh,48px);line-height:1.07;min-height:0!important;
+ font-size:clamp(9px,3.05cqh,15px)!important;text-align:center;overflow:visible;
+}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt .seat strong{
+ font-size:clamp(10px,3.8cqh,18px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.08
+}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt .seat .meter{
+ position:absolute!important;top:50%;right:clamp(-5px,.4cqh,4px);margin:0!important;scale:.74!important;
+ transform:translateY(-50%);transform-origin:top right
+}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt .seat .meterLabel{
+ margin:0!important;white-space:nowrap;font-size:clamp(7px,2.4cqh,11px);letter-spacing:0
+}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt .seat .chips:empty{display:none}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt .seat .chips{
+ position:absolute;left:0;right:0;top:100%;display:flex;justify-content:center;gap:1px;margin:0;
+}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt .seat .chip{width:clamp(8px,3cqh,14px);height:clamp(8px,3cqh,14px)}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt :is(#turnClock,.seat-clock){
+ position:absolute!important;top:4px;right:4px;bottom:auto!important;left:auto!important;transform:none!important;
+ width:auto!important;padding:0 4px;min-width:0;line-height:1.15;min-height:0!important;margin:0!important;font-size:clamp(8px,2.7cqh,13px)
+}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt :is(.seat[data-position="0"],#seats>.seat:nth-child(1)){bottom:1.5%!important}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt :is(.seat[data-position="3"],#seats>.seat:nth-child(4)){top:1.5%!important}
+.royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt .royal-star-word{
+ font-size:clamp(11px,min(6.5cqh,4.5cqw,calc((50cqw - 2.4 * var(--star-card-w))/4.6)),46px)
+}
+.royal-view:is(.solo-layout,#match) #book.royal-book .played:is([data-player="0"],[data-player="3"]) .tag{
+ left:calc(100% + 3px);right:auto;transform:none;min-width:0;max-width:calc(2 * var(--star-card-w));
+}
+.royal-view:is(.solo-layout,#match) #book.royal-book .played[data-player="0"] .tag{top:auto;bottom:0}
+.royal-view:is(.solo-layout,#match) #book.royal-book .played[data-player="3"] .tag{bottom:auto;top:0}
+.royal-view:is(.solo-layout,#match) #book.royal-book .played .tag{font-size:clamp(7px,2.4cqh,12px);max-width:calc(1.9 * var(--star-card-w))}
+.royal-view:is(.solo-layout,#match) #book.royal-book .played:is([data-player="2"],[data-player="4"]) .tag{bottom:calc(100% + 1px)}
+.royal-view:is(.solo-layout,#match) #book.royal-book .played:is([data-player="1"],[data-player="5"]) .tag{top:calc(100% + 1px)}
+/* VIP must reserve the same two separate regions; its leave action remains in flow. */
+body.in-match main{overflow:hidden}
+body.in-match #match{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;min-width:0}
+body.in-match #match #rightPanel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;align-items:stretch;min-width:0;min-height:0}
+body.in-match #match #choices:not(:has(button:not([hidden]))){display:none}
+body.in-match #match #arena{min-width:0;min-height:0}
+body.in-match #match #leave{min-height:clamp(26px,calc(var(--land-h)*.075),50px);font-size:clamp(13px,calc(var(--land-h)*.04),25px);padding:3px 6px}
+@media (orientation:landscape) and (max-height:400px),(orientation:portrait) and (max-width:400px){
+ body.in-match .royal-heading h1{font-size:clamp(18px,calc(var(--land-h)*.06),25px)}
+ body.in-match .royal-heading .subtitle{font-size:8px;letter-spacing:.1em}
+ body.in-match #match #phase,body.in-match #match #timer{font-size:12px}
+ body.in-match #match .turn-line{min-height:15px}
+ .royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt{--star-card-w:clamp(18px,min(14.8cqh,11cqw),100px)}
+}
