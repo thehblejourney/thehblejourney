@@ -30,3 +30,29 @@
 .royal-view :is(#hand,#skyHand).royal-hand{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px;border:1px solid #75552e;border-radius:15px;background:linear-gradient(#221720,#0e0b10);box-shadow:inset 0 0 15px #0008}
 .royal-view :is(#hand,#skyHand).royal-hand .card{display:grid;place-items:center;width:100%;max-width:none;min-width:0;min-height:0;height:auto;aspect-ratio:2/3;font-size:clamp(24px,4vmin,40px);margin:0;padding:2px}
 @media(prefers-reduced-motion:reduce){.royal-view *{transition:none!important}}
+
+/* Tight landscape screens: retain the same six-seat geometry but keep the seat
+   panels outside the trick cards, with enough room for both rows of cards. */
+@media (orientation:landscape) and (max-height:480px),(orientation:portrait) and (max-width:480px){
+ .royal-view :is(#table,#arena,#skyTable).royal-felt .seat{width:25%;max-width:140px;padding:2px;line-height:1.05;font-size:11px!important}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt .seat strong{font-size:clamp(12px,4cqh,15px)!important;line-height:1.05}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt .seat :is(.meter,.meterLabel){margin:0 auto}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt .seat .meter{scale:.55;margin:-8px auto}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt .seat .meterLabel{font-size:9px}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt .seat .chip{width:10px;height:10px}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="0"],#seats>.seat:nth-child(1)){bottom:2%;left:50%;transform:translateX(-50%)}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="1"],#seats>.seat:nth-child(2)){bottom:12%;left:2%;right:auto}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="2"],#seats>.seat:nth-child(3)){top:12%;left:2%;right:auto}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="3"],#seats>.seat:nth-child(4)){top:2%;left:50%;transform:translateX(-50%)}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="4"],#seats>.seat:nth-child(5)){top:12%;right:2%;left:auto}
+ .royal-view :is(#table,#arena,#skyTable).royal-felt :is(.seat[data-position="5"],#seats>.seat:nth-child(6)){bottom:12%;right:2%;left:auto}
+ .royal-view :is(#book,#skyBook).royal-book .played{width:clamp(34px,min(12cqw,18cqh),60px);height:clamp(44px,min(17cqw,24cqh),76px)}
+ .royal-view :is(#book,#skyBook).royal-book .played .card{font-size:clamp(17px,min(6cqw,8cqh),28px)}
+ .royal-view :is(#book,#skyBook).royal-book .tag{padding:2px 1px;font-size:9px}
+ .royal-view :is(#book,#skyBook).royal-book .played[data-player="0"]{left:50%;top:64%}
+ .royal-view :is(#book,#skyBook).royal-book .played[data-player="1"]{left:32%;top:64%}
+ .royal-view :is(#book,#skyBook).royal-book .played[data-player="2"]{left:32%;top:36%}
+ .royal-view :is(#book,#skyBook).royal-book .played[data-player="3"]{left:50%;top:36%}
+ .royal-view :is(#book,#skyBook).royal-book .played[data-player="4"]{left:68%;top:36%}
+ .royal-view :is(#book,#skyBook).royal-book .played[data-player="5"]{left:68%;top:64%}
+}
