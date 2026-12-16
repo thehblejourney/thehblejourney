@@ -19,7 +19,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff0b5;outline-offse
 #status,#notice{margin:0;min-width:0;overflow-wrap:anywhere}
 #status{grid-column:1/-1}
 #notice{grid-column:1/-1;color:#ff9a9a;font-size:.76em;line-height:1.15}
-#notice:empty{display:none}
+#notice{min-height:1.15em}#notice:empty{visibility:hidden}
 .solo-playfield{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:calc(var(--gutter) + 9px);min-height:0;min-width:0;padding:9px 3px 9px 9px}
 #table{min-width:0;min-height:0;display:block;margin:0;padding:0}
 #seats{display:contents}
@@ -30,7 +30,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff0b5;outline-offse
 #table .seat:nth-child(5){right:4%;top:14%}
 #table .seat:nth-child(6){right:4%;bottom:14%}
 #controls{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);display:flex;justify-content:center;gap:6px;z-index:4}
-#controls button{font-size:clamp(12px,4.4cqh,20px);padding:5px 12px}
+#controls button{font-size:clamp(12px,4.4cqh,20px);padding:5px 12px;min-height:30px}
+main.solo-layout #table:has(#controls:not(:empty)):not(:has(.played)):not(:has(.reference-card)) #controls{bottom:auto}
 #table:has(.reference-card) #controls{top:auto;bottom:21%}
 .clock{display:inline-block;font-weight:800;font-variant-numeric:tabular-nums;color:#ffe1a0}
 .urgent{color:#ff657b}
