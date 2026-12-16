@@ -62,12 +62,11 @@
 .royal-view .royal-table-brand{position:absolute;z-index:0;left:50%;top:calc(50% + 1.5cqh);transform:translate(-50%,-100%);width:44%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqh;pointer-events:none}
  .royal-view .royal-table-brand img{width:72%;max-height:27cqh;object-fit:contain;opacity:.5;filter:drop-shadow(0 2px 3px #1c080c)}
 .royal-view .royal-table-brand span{font:bold clamp(12px,min(3.6cqw,5cqh),29px)/1.05 Georgia,serif;letter-spacing:.06em;color:#e8c477;text-shadow:0 2px 3px #3b0d1b;white-space:nowrap;opacity:.82}
-/* Approved full-deck sprite. The small rank/suit marker preserves game
-   legibility even where the original illustration's pips are stylized. */
+/* High-quality, high-density sprite of the approved court portraits and Aces. */
 .royal-view .royal-card-art,.royal-view :is(#book,#skyBook).royal-book .royal-card-art{
  position:relative;overflow:hidden;box-sizing:border-box;
- background-image:url('./assets/hble-approved-deck.webp')!important;
- background-repeat:no-repeat!important;background-size:1300% 500%!important;
+ background-image:url('./assets/hble-royal-portraits.webp')!important;
+ background-repeat:no-repeat!important;background-size:400% 500%!important;
  background-position:var(--card-x) var(--card-y)!important;
  color:transparent!important;font-size:0!important;text-shadow:none!important;padding:0!important;
  border-color:#ebc876!important;background-color:#100b13!important;
@@ -77,3 +76,79 @@
 .royal-view .royal-card-art:not(:disabled):hover{filter:brightness(1.08)}
 .royal-view .royal-card-art:focus-visible{outline:2px solid #fff0b5;outline-offset:2px}
 .royal-view :is(#book,#skyBook).royal-book .played .royal-card-art{border:0!important;border-radius:5px 5px 0 0;min-height:0;flex:1}
+
+/* THE ROYAL NUMBER COLLECTION: sharp, live-rendered black-and-gold cards.
+   Jewel tones follow the signature costumes of the approved HBLE deck. */
+.royal-view .royal-number-card{
+ --jewel-light:#fff0ba;--jewel-mid:#dba83b;--jewel-dark:#825012;--jewel-glow:#9f6d2140;
+ position:relative;box-sizing:border-box;overflow:hidden;isolation:isolate;container-type:inline-size;
+ border:1px solid #e6c472!important;border-radius:7px!important;padding:0!important;
+ background:
+  radial-gradient(ellipse at 50% 38%,var(--jewel-glow),transparent 58%),
+  repeating-conic-gradient(from 45deg,#ffffff04 0% 25%,transparent 0% 50%) 0 0 / 12px 12px,
+  linear-gradient(155deg,#201b1a 0%,#08070b 46%,#100e13 78%,#050406 100%)!important;
+ box-shadow:0 3px 7px #0009,inset 0 0 0 1px #67471d,inset 0 0 0 3px #e3bd6670!important;
+ color:#fff0ba!important;line-height:1;
+}
+.royal-view .royal-number-card.suit-h{--jewel-light:#ff9b9f;--jewel-mid:#ef3b57;--jewel-dark:#830b25;--jewel-glow:#ba1e3e40}
+.royal-view .royal-number-card.suit-c{--jewel-light:#b5f0c3;--jewel-mid:#42ba78;--jewel-dark:#14573a;--jewel-glow:#218b4b32}
+.royal-view .royal-number-card.suit-d{--jewel-light:#e9bdff;--jewel-mid:#ac5ae5;--jewel-dark:#5d2688;--jewel-glow:#842eaa40}
+.royal-view .royal-number-face{
+ position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none;
+}
+.royal-view .royal-number-face:before{
+ content:'';position:absolute;inset:0;
+ background:url('/HBLE%20MASTER%20CROWN%20IMAGE.png') center / 62% auto no-repeat;
+ opacity:.085;pointer-events:none;
+}
+.royal-view .royal-frame{
+ position:absolute;inset:4%;border:1px solid #e0bb646e;border-radius:5px;
+ box-shadow:inset 0 0 0 1px #000b;
+ background:
+ linear-gradient(90deg,#fff3baf5,#c58c35 65%,transparent) top left / 26% 1px no-repeat,
+ linear-gradient(180deg,#fff3baf5,#c58c35 65%,transparent) top left / 1px 18% no-repeat,
+ linear-gradient(270deg,#fff3baf5,#c58c35 65%,transparent) bottom right / 26% 1px no-repeat,
+ linear-gradient(0deg,#fff3baf5,#c58c35 65%,transparent) bottom right / 1px 18% no-repeat;
+}
+.royal-view .royal-index{
+ position:absolute;display:flex;justify-content:center;align-items:center;flex-direction:column;
+ line-height:.95;z-index:2;min-width:17%;text-align:center;
+ color:#ffdf92;font-family:Georgia,"Times New Roman",serif;font-weight:700;
+ text-shadow:0 1px 1px #000,0 0 3px #000;
+}
+.royal-view .royal-index-top{top:6%;left:6%}
+.royal-view .royal-index-bottom{bottom:6%;right:6%;transform:rotate(180deg)}
+.royal-view .royal-index-rank{font-size:clamp(8px,22cqw,34px);font-weight:700;letter-spacing:-.045em}
+.royal-view .royal-index-suit{font-size:clamp(7px,15cqw,25px);color:var(--jewel-light);margin-top:1px}
+.royal-view .royal-pips{position:absolute;inset:18% 17%;display:block;z-index:1}
+.royal-view .royal-pip{
+ position:absolute;left:var(--pip-x);top:var(--pip-y);
+ transform:translate(-50%,-50%);font-family:Georgia,"Times New Roman",serif;font-weight:700;
+ font-size:clamp(8px,25cqw,44px);line-height:1;display:block;
+ color:var(--jewel-mid);
+ background:linear-gradient(150deg,var(--jewel-light) 4%,var(--jewel-mid) 43%,var(--jewel-dark) 98%);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ -webkit-text-stroke:.35px #f7d78eb0;
+ filter:drop-shadow(0 1px 1px #000a);
+}
+.royal-view .royal-pip.pip-inverted{transform:translate(-50%,-50%) rotate(180deg)}
+.royal-view .royal-number-card[data-rank="2"] .royal-pip{font-size:clamp(10px,43cqw,64px)}
+.royal-view .royal-number-card[data-rank="3"] .royal-pip{font-size:clamp(9px,34cqw,52px)}
+.royal-view .royal-number-card:is([data-rank="4"],[data-rank="5"]) .royal-pip{font-size:clamp(9px,30cqw,49px)}
+.royal-view .royal-number-card:is([data-rank="9"],[data-rank="10"]) .royal-pip{font-size:clamp(7px,22cqw,37px)}
+.royal-view .royal-ornament{
+ position:absolute;color:#d1a44e;line-height:1;font-size:clamp(7px,13cqw,18px);text-shadow:0 0 4px #e3bd6680;opacity:.9;
+}
+.royal-view .royal-ornament-top{top:6%;right:7%}
+.royal-view .royal-ornament-bottom{bottom:6%;left:7%;transform:rotate(180deg)}
+.royal-view .royal-number-card:disabled{opacity:.91!important}
+.royal-view .royal-number-card:not(:disabled):hover{filter:brightness(1.13)}
+.royal-view .royal-number-card:focus-visible{outline:2px solid #ffedaa;outline-offset:2px}
+.royal-view :is(#book,#skyBook).royal-book .played .royal-number-card{
+ border:1px solid #d7b66a!important;box-shadow:none!important;border-radius:5px 5px 0 0!important;
+ min-height:0;flex:1;
+}
+/* At the center trick's tiny scale, keep rank and suit easy to identify. */
+.royal-view :is(#book,#skyBook).royal-book .played .royal-number-card .royal-index-rank{font-size:clamp(8px,24cqw,18px)}
+.royal-view :is(#book,#skyBook).royal-book .played .royal-number-card .royal-index-suit{font-size:clamp(7px,18cqw,13px)}
+.royal-view .royal-portrait-card:disabled{opacity:.93!important}
