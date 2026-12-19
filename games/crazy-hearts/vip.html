@@ -147,7 +147,7 @@ body.in-match .vip-artwork{display:none}
 #guestForm #guestContinue{width:100%;min-height:54px}
 #invite button{font-size:13px;margin:5px 0 0 10px;padding:8px 12px;min-height:38px}
 @media(orientation:landscape) and (max-height:580px){.password-field input:not([type=checkbox]),.password-field .reveal-password{min-height:39px;padding:7px 8px}.password-field .reveal-password{font-size:12px}.password-field{margin:0 0 3px}#createForm{gap:4px}#createForm label{font-size:13px}#rooms .room-option{gap:3px}#guestForm #guestContinue{min-height:44px}}
-</style><link rel="preload" as="image" href="./assets/hble-royal-portraits-white.webp"><link rel="stylesheet" href="./royal-table-shared.css?v=11"><style>/* Landscape-only VIP shell, independent of the phone's physical orientation. */
+</style><link rel="preload" as="image" href="./assets/hble-royal-portraits-white.webp"><link rel="stylesheet" href="./royal-table-shared.css?v=12"><style>/* Landscape-only VIP shell, independent of the phone's physical orientation. */
 html,body{width:100%;height:100%;overflow:hidden}
 body{display:block;min-height:0;--land-w:100vw;--land-h:100dvh}
 main{position:fixed;inset:0;max-width:none!important;width:var(--land-w)!important;height:var(--land-h);margin:0!important;overflow:auto;align-content:safe center;align-items:center;padding:clamp(8px,1.5vw,20px);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -255,11 +255,11 @@ document.getElementById('arena').prepend(royalBrand());
 const db=createClient('https://ajwvwnhbimuvaboiutlj.supabase.co','sb_publishable_4HDk3lDQoEorL5pUy5lVHA_qQdb4PNJ');const e=id=>document.getElementById(id);let room=null,poll=null,busy=false,match=null,host=false,names=[],clockOffset=0;
 let resumeKey=null,watching=false,skySeat=null,settingsRoom=null;const status=s=>e('status').textContent=s;
 async function api(action,args={},service='vip'){const {data:{session}}=await db.auth.getSession();if(!session)throw Error('Sign in required');const res=await fetch('https://ajwvwnhbimuvaboiutlj.supabase.co/functions/v1/crazy-hearts-'+service,{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:'sb_publishable_4HDk3lDQoEorL5pUy5lVHA_qQdb4PNJ','Content-Type':'application/json'},body:JSON.stringify({action,...args})});const data=await res.json();if(!res.ok)throw Error(data.error||data.message||'Request failed');return data}
-async function run(fn){if(busy)return;busy=true;try{await fn()}catch(err){status(err.message)}finally{busy=false}}
+async function run(fn){if(busy)return;busy=true;try{await fn()}catch(err){status(err.message)}finally{busy=false;drainIntent()}}
 async function refresh(){let {data:{session}}=await db.auth.getSession();if(session&&!session.user.is_anonymous&&!session.user.email_confirmed_at){await db.auth.signOut({scope:'local'});session=null}e('auth').hidden=!!session;e('profile').hidden=true;e('rooms').hidden=true;if(!session){e('lobby').hidden=true;clearInterval(poll);room=null;return}e('logout').textContent=session.user.is_anonymous?'Back to menu':'Sign out';resumeKey='crazy-hearts-room:'+session.user.id;const p=await api('me');e('profile').hidden=!!p.username;e('rooms').hidden=!p.username;e('welcome').textContent=p.username?'Welcome, '+p.username:'';if(p.username&&!room){const saved=sessionStorage.getItem(resumeKey);if(saved){try{await enter({room:saved});status('Table reconnected')}catch(err){room=null;status('Could not reconnect: '+err.message)}}}}
 async function lobby(){const id=room;if(!id)return;const r=await api('lobby',{room:id});if(room!==id)return;host=r.host;names=r.seats;watching=!names.some(x=>x.you);e('skySettings').hidden=!host;if(settingsRoom!==room){e('skyEnabled').checked=r.spectators_enabled;e('skyHands').checked=r.live_hand_view;settingsRoom=room;}if(watching){e('lobby').hidden=false;e('skybox').hidden=false;e('match').hidden=true;e('fill').hidden=e('start').hidden=true;await skyRefresh();return;}e('skybox').hidden=true;e('fill').hidden=!(host&&r.status==='waiting'&&r.seats.length<6);e('start').hidden=!(host&&r.status==='waiting'&&r.seats.length===6);if(r.status!=='waiting'&& !match)await move('state');e('lobby').hidden=false;e('count').textContent=r.seats.length+' / 6 players • '+r.status;e('seats').replaceChildren();for(let i=0;i<6;i++){const s=r.seats.find(x=>x.seat===i),d=document.createElement('div');d.textContent='Seat '+(i+1)+' — '+(s?s.username+(s.you?' (you)':''):'Available');e('seats').append(d)}}
 function showRoomPassword(password){const el=e('invite');el.replaceChildren();if(!password)return;const label=document.createElement('span');label.textContent='Room password: ••••••••••••';const show=document.createElement('button');show.type='button';show.textContent='Show';show.setAttribute('aria-pressed','false');show.onclick=()=>{const visible=show.getAttribute('aria-pressed')==='true';label.textContent=visible?'Room password: ••••••••••••':'Room password: '+password;show.textContent=visible?'Show':'Hide';show.setAttribute('aria-pressed',String(!visible))};const copy=document.createElement('button');copy.type='button';copy.textContent='Copy password';copy.onclick=async()=>{try{await navigator.clipboard.writeText(password);status('Room password copied')}catch{label.textContent='Room password: '+password;show.textContent='Hide';show.setAttribute('aria-pressed','true');status('Select the password to share it with your players')}};el.append(label,show,copy)}
-async function enter(r){clearInterval(poll);match=null;watching=false;skySeat=null;settingsRoom=null;room=r.room;showRoomPassword(r.code);await lobby();if(resumeKey)sessionStorage.setItem(resumeKey,room);poll=setInterval(()=>{if(!busy)run(async()=>{if(watching)await skyRefresh();else if(match)await move('tick');else await lobby()})},1000)}
+async function enter(r){clearInterval(poll);match=null;pendingIntent=null;watching=false;skySeat=null;settingsRoom=null;room=r.room;showRoomPassword(r.code);await lobby();if(resumeKey)sessionStorage.setItem(resumeKey,room);poll=setInterval(()=>{if(!busy&&!pendingIntent&&!(match&&ownTurn(match)&&match.deadline-Date.now()-clockOffset>0))run(async()=>{if(watching)await skyRefresh();else if(match)await move('tick');else await lobby()})},1000)}
 e('guestForm').onsubmit=ev=>{ev.preventDefault();run(async()=>{const name=e('guestName').value.trim();const button=e('guestContinue');button.disabled=true;button.textContent='ENTERING…';try{const {data,error}=await db.auth.signInAnonymously();if(error)throw Error(error.message);if(!data.session)throw Error('Guest session could not be started. Try again.');try{await api('profile',{username:name})}catch(err){await refresh();e('username').value=name;throw err}await refresh();status('Welcome to the VIP Room')}finally{button.disabled=false;button.textContent='ENTER VIP ROOM'}})};
 e('profileForm').onsubmit=ev=>{ev.preventDefault();run(async()=>{await api('profile',{username:e('username').value});await refresh();status('Username saved')})};
 e('createForm').onsubmit=ev=>{ev.preventDefault();run(async()=>{const password=e('roomPassword').value;if(password!==password.trim()||!/[0-9]/.test(password)||!/\p{L}/u.test(password))throw Error('Choose a room password with 12–64 characters, including a letter and number, and no spaces at either end.');const r=await api('create',{password});e('roomPassword').value='';e('roomPassword').type='password';e('showCreatePassword').textContent='Show';e('showCreatePassword').setAttribute('aria-pressed','false');await enter(r)})};
@@ -269,7 +269,107 @@ e('skySave').onclick=()=>run(async()=>{await api('skybox_settings',{room,enabled
 e('skyExit').onclick=()=>{clearInterval(poll);if(resumeKey)sessionStorage.removeItem(resumeKey);room=null;watching=false;skySeat=null;e('skyHand').replaceChildren();e('skybox').hidden=true;e('lobby').hidden=true;status('Exited Skybox')};
 async function skyRefresh(){try{const r=await api('skybox',{room,seat:skySeat});const g=r.state||{};e('skyStatus').textContent=r.handsAllowed?'Live hand viewing enabled by host':'Player hands hidden by host';const t=e('skyTable');let book=e('skyBook'),first=!book;if(first){t.replaceChildren(royalBrand());for(let i=0;i<6;i++){const b=document.createElement('button');b.dataset.position=i;b.onclick=()=>run(async()=>{skySeat=i;await skyRefresh()});t.append(b)}book=document.createElement('div');book.id='skyBook';book.className='royal-book';t.append(book)}for(let i=0;i<6;i++){const b=t.querySelector('[data-position="'+i+'"]');b.className='seat '+(g.turn===i?'active':'');b.disabled=!r.handsAllowed;paintSeat(b,g,i)}paintBook(book,g.book?.length?g.book:g.lastBook?.cards||[],p=>p,first?null:pos=>t.querySelector('[data-position="'+pos+'"]').getBoundingClientRect());e('skyHand').replaceChildren();e('skyHandTitle').textContent=r.handsAllowed&&skySeat!==null?playerLabel(skySeat)+' — hand':r.handsAllowed?'Select a player':'Hands are private';if(r.handsAllowed&&Array.isArray(r.hand)){for(const c of [...r.hand].sort((a,b)=>['S','H','C','D'].indexOf(a.s)-['S','H','C','D'].indexOf(b.s)||b.r-a.r))e('skyHand').append(cardElement(c))}}catch(err){e('skyHand').replaceChildren();e('skyTable').replaceChildren();e('skyStatus').textContent=err.message;throw err}}
 const card=c=>({11:'J',12:'Q',13:'K',14:'A',15:'Joker',16:'Joker'}[c.r]||c.r)+({H:'♥',D:'♦',C:'♣',S:'♠'}[c.s]||'');
-async function move(action,args={}){let m;try{m=await api(action,{room,version:match?.version,...args},'match')}catch(err){if(!/state changed/i.test(err.message))throw err;m=await api('state',{room},'match');if(action==='leave'){m=await api('leave',{room,version:m.version},'match')}else if(action==='play'||action==='predict'){status('Table updated. Please select your move again.')}}match=m;clockOffset=m.serverTime-Date.now();renderMatch()}
+/* The deadline and public trick identify one actual turn, independently of
+   server versions that can change just because another player checked in. */
+function turnStamp(m){
+ if(!m?.state)return null;
+ const g=m.state;
+ return JSON.stringify([m.seat,m.deadline,g.phase,g.handNumber,g.phase==='pull-off'?g.pull?.turn:g.turn,g.counts,g.book,g.pull?.reference]);
+}
+function canPlay(m,key){
+ const g=m?.state;
+ if(!g||g.phase!=='playing'||g.turn!==m.seat||g.bots?.[m.seat])return false;
+ const c=m.hand.find(c=>royalCardKey(c)===key);
+ return !!c&&(!g.book.length||!m.hand.some(x=>x.s===g.book[0].card.s)||c.s===g.book[0].card.s);
+}
+function canPredict(m){return m?.state?.phase==='pull-off'&&m.state.pull?.turn===m.seat&&!m.state.bots?.[m.seat]}
+function ownTurn(m){return !!m?.state&&(m.state.phase==='playing'&&m.state.turn===m.seat&&!m.state.bots?.[m.seat]||canPredict(m))}
+let pendingIntent=null;
+function applyMatch(m){
+ if(!m||!m.state)return;
+ if(match&&m.version<match.version)return;
+ match=m;clockOffset=m.serverTime-Date.now();renderMatch();
+}
+async function readMatch(roomId){
+ let failure;
+ for(let n=0;n<3;n++){
+  try{return await api('state',{room:roomId},'match')}
+  catch(err){failure=err;if(!/state changed/i.test(err.message))throw err}
+ }
+ throw failure;
+}
+async function move(action,args={}){
+ const roomId=room;let m;
+ try{m=await api(action,{room:roomId,version:match?.version,...args},'match')}
+ catch(err){if(!/state changed/i.test(err.message))throw err;m=await readMatch(roomId);if(action==='leave')m=await api('leave',{room:roomId,version:m.version},'match')}
+ if(room===roomId)applyMatch(m);
+}
+function submitIntent(action,value){
+ if(pendingIntent||!room||!match)return;
+ if(action==='play'?!canPlay(match,value):!canPredict(match))return;
+ pendingIntent={action,value,room,stamp:turnStamp(match)};
+ const chosen=action==='play'?match.hand.find(c=>royalCardKey(c)===value):null;
+ status(chosen?'Playing '+card(chosen)+'…':'Submitting '+(value?'higher':'lower')+'…');
+ renderHand(match);drainIntent();
+}
+function drainIntent(){
+ if(busy||!pendingIntent)return;
+ const intent=pendingIntent;
+ run(async()=>{
+  try{
+   for(let attempt=0;attempt<3;attempt++){
+    if(room!==intent.room||turnStamp(match)!==intent.stamp){status('That turn has ended. Play the next eligible card on your turn.');return}
+    const index=intent.action==='play'?match.hand.findIndex(c=>royalCardKey(c)===intent.value):-1;
+    if(intent.action==='play'?!canPlay(match,intent.value):!canPredict(match)){status('That move is no longer available.');return}
+    const args=intent.action==='play'?{index}:{higher:intent.value};
+    try{
+     const m=await api(intent.action,{room:intent.room,version:match.version,...args},'match');
+     if(room!==intent.room)return;
+     applyMatch(m);
+     const stillInHand=intent.action==='play'&&m.hand.some(c=>royalCardKey(c)===intent.value);
+     if(stillInHand&&turnStamp(m)!==intent.stamp)status('The turn ended before that card was accepted.');
+     else if(stillInHand)status('Card was not accepted. Try again.');
+     else status('');
+     return;
+    }catch(err){
+     if(!/state changed|not your turn/i.test(err.message))throw err;
+     const m=await readMatch(intent.room);
+     if(room!==intent.room)return;
+     applyMatch(m);
+     if(intent.action==='play'&&!m.hand.some(c=>royalCardKey(c)===intent.value)){status('');return}
+    }
+   }
+   status('The table is updating. Please try your move again.');
+  }catch(err){
+   status('Move not confirmed: '+err.message);
+   try{const m=await readMatch(intent.room);if(room===intent.room){applyMatch(m);if(intent.action==='play'&&!m.hand.some(c=>royalCardKey(c)===intent.value))status('')}}catch{}
+  }finally{
+   if(pendingIntent===intent)pendingIntent=null;
+   if(match&&room===intent.room)renderHand(match);
+  }
+ });
+}
+function renderHand(m){
+ const hand=e('hand'),g=m.state;
+ const waiting=!!pendingIntent;
+ hand.setAttribute('aria-busy',String(waiting));
+ const sorted=(m.hand||[]).slice().sort((a,b)=>['S','H','C','D'].indexOf(a.s)-['S','H','C','D'].indexOf(b.s)||b.r-a.r);
+ const existing=new Map([...hand.children].map(b=>[b.dataset.royalKey,b]));
+ const keys=new Set(sorted.map(royalCardKey));
+ for(const b of [...hand.children])if(!keys.has(b.dataset.royalKey))b.remove();
+ sorted.forEach((c,i)=>{
+  const key=royalCardKey(c);
+  let b=existing.get(key);
+  if(!b){b=cardElement(c,'button');b.type='button';b.onclick=()=>submitIntent('play',key)}
+  if(hand.children[i]!==b)hand.insertBefore(b,hand.children[i]||null);
+  const selected=waiting&&pendingIntent.action==='play'&&pendingIntent.value===key;
+  b.classList.toggle('is-pending',selected);
+  b.disabled=waiting||!canPlay(m,key);
+ });
+ const predict=canPredict(m);
+ e('higher').hidden=e('lower').hidden=!predict;
+ e('higher').disabled=e('lower').disabled=waiting;
+}
 let lastPlayedKey='';
 function playerLabel(p){return names.find(x=>x.seat===p)?.username||'Seat '+(p+1)}
 function cardElement(c,tag='span'){const el=document.createElement(tag);el.className='playing-card card '+(['H','D'].includes(c.s)?'red':'');el.textContent=card(c);return applyRoyalCard(el,c)}
@@ -285,8 +385,8 @@ function updateVIPIQ(m){
  if(key!==vipIQKey){vipIQKey=key;vipIQResult=estimateIQ(state)}
  const result=formatIQ(state,vipIQResult);e('ha').textContent=result.ha;e('qr').textContent=result.qr;e('ha').classList.toggle('long-value',String(result.ha).length>5);e('qr').classList.toggle('long-value',String(result.qr).length>5);e('iqnote').textContent=result.note;
 }
-function renderMatch(){const m=match,g=m.state;updateVIPIQ(m);const first=e('match').hidden;e('match').hidden=false;document.body.classList.add('in-match');e('start').hidden=true;if(first){e('skySettings').open=false;status('');lastPlayedKey=''}const active=g.phase==='pull-off'?g.pull.turn:g.phase==='playing'?g.turn:null;e('phase').textContent=g.phase==='champion'?'Champion: '+playerLabel(g.winner):g.phase==='pull-off'?(active===m.seat?'Your turn: Higher or lower?':playerLabel(active)+' • Higher or lower'):active===m.seat?'YOUR TURN':active!==null?playerLabel(active)+' to play':'Waiting for next hand';const positions=Array.from({length:6},(_,i)=>(m.seat+i)%6);positions.forEach((p,i)=>{const d=e('pos'+i);d.className='seat '+(active===p&&g.phase!=='champion'?'active':'');paintSeat(d,g,p,true)});const played=g.book.length?g.book:g.lastBook?.cards||[];e('bookWinner').textContent=g.lastBook&&!g.book.length&&g.phase!=='pull-off'?playerLabel(g.lastBook.winner)+' wins the book • '+g.lastBook.points+' points':'';const key=JSON.stringify([g.phase,played,g.pull?.reference]);if(key!==lastPlayedKey){if(g.phase==='pull-off'){e('book').replaceChildren();const ref=cardElement(g.pull.reference);ref.classList.add('reference-card');e('book').append(ref)}else{paintBook(e('book'),played,p=>(p-m.seat+6)%6,first?null:(pos,x)=>{const own=pos===0?[...e('hand').children].find(b=>b.dataset.royalKey===royalCardKey(x.card)):null;return (own||e('pos'+pos)).getBoundingClientRect()})}lastPlayedKey=key}e('scores').textContent=g.chips.map((c,i)=>playerLabel(i)+(g.bots?.[i]?' (BOT)':'')+': '+c+' chips / '+g.scores[i]+' pts').join(' • ');e('hand').replaceChildren();m.hand.map((c,i)=>({c,i})).sort((a,b)=>['S','H','C','D'].indexOf(a.c.s)-['S','H','C','D'].indexOf(b.c.s)||b.c.r-a.c.r).forEach(({c,i})=>{const b=cardElement(c,'button');b.disabled=g.phase!=='playing'||g.turn!==m.seat||!!g.bots?.[m.seat]||(g.book.length>0&&m.hand.some(x=>x.s===g.book[0].card.s)&&c.s!==g.book[0].card.s);b.onclick=()=>run(()=>move('play',{index:i}));e('hand').append(b)});e('higher').hidden=e('lower').hidden=!(g.phase==='pull-off'&&g.pull.turn===m.seat)}
+function renderMatch(){const m=match,g=m.state;updateVIPIQ(m);const first=e('match').hidden;e('match').hidden=false;document.body.classList.add('in-match');e('start').hidden=true;if(first){e('skySettings').open=false;status('');lastPlayedKey=''}const active=g.phase==='pull-off'?g.pull.turn:g.phase==='playing'?g.turn:null;e('phase').textContent=g.phase==='champion'?'Champion: '+playerLabel(g.winner):g.phase==='pull-off'?(active===m.seat?'Your turn: Higher or lower?':playerLabel(active)+' • Higher or lower'):active===m.seat?'YOUR TURN':active!==null?playerLabel(active)+' to play':'Waiting for next hand';const positions=Array.from({length:6},(_,i)=>(m.seat+i)%6);positions.forEach((p,i)=>{const d=e('pos'+i);d.className='seat '+(active===p&&g.phase!=='champion'?'active':'');paintSeat(d,g,p,true)});const played=g.book.length?g.book:g.lastBook?.cards||[];e('bookWinner').textContent=g.lastBook&&!g.book.length&&g.phase!=='pull-off'?playerLabel(g.lastBook.winner)+' wins the book • '+g.lastBook.points+' points':'';const key=JSON.stringify([g.phase,played,g.pull?.reference]);if(key!==lastPlayedKey){if(g.phase==='pull-off'){e('book').replaceChildren();const ref=cardElement(g.pull.reference);ref.classList.add('reference-card');e('book').append(ref)}else{paintBook(e('book'),played,p=>(p-m.seat+6)%6,first?null:(pos,x)=>{const own=pos===0?[...e('hand').children].find(b=>b.dataset.royalKey===royalCardKey(x.card)):null;return (own||e('pos'+pos)).getBoundingClientRect()})}lastPlayedKey=key}e('scores').textContent=g.chips.map((c,i)=>playerLabel(i)+(g.bots?.[i]?' (BOT)':'')+': '+c+' chips / '+g.scores[i]+' pts').join(' • ');renderHand(m)}
 setInterval(()=>{if(!match)return;const g=match.state,t=Math.max(0,Math.ceil((match.deadline-Date.now()-clockOffset)/1000));e('timer').textContent=g.phase==='champion'?'Finished':t+' seconds';const p=g.phase==='pull-off'?g.pull.turn:g.phase==='playing'?g.turn:null;document.querySelectorAll('.seat-clock').forEach(d=>{d.textContent=Number(d.dataset.player)===p?t+'s':''})},100);
-e('fill').onclick=()=>run(async()=>{await api('fill',{room});await lobby();status('Empty seats filled with computer players')});e('start').onclick=()=>run(()=>move('start'));e('higher').onclick=()=>run(()=>move('predict',{higher:true}));e('lower').onclick=()=>run(()=>move('predict',{higher:false}));e('leave').onclick=()=>run(async()=>{await move('leave');if(resumeKey)sessionStorage.removeItem(resumeKey);clearInterval(poll);match=null;room=null;e('lobby').hidden=true;e('match').hidden=true;document.body.classList.remove('in-match');status('You left the table. A bot has taken your seat.')});
+e('fill').onclick=()=>run(async()=>{await api('fill',{room});await lobby();status('Empty seats filled with computer players')});e('start').onclick=()=>run(()=>move('start'));e('higher').onclick=()=>submitIntent('predict',true);e('lower').onclick=()=>submitIntent('predict',false);e('leave').onclick=()=>run(async()=>{await move('leave');if(resumeKey)sessionStorage.removeItem(resumeKey);clearInterval(poll);match=null;room=null;e('lobby').hidden=true;e('match').hidden=true;document.body.classList.remove('in-match');status('You left the table. A bot has taken your seat.')});
 e('logout').onclick=()=>run(async()=>{const {data:{session}}=await db.auth.getSession();if(match)await move('leave');if(resumeKey)sessionStorage.removeItem(resumeKey);clearInterval(poll);room=null;document.body.classList.remove('in-match');match=null;showRoomPassword(null);if(session?.user?.is_anonymous){location.href='./menu.html';return}await db.auth.signOut();await refresh();status('Signed out')});run(refresh);
 </script></html>

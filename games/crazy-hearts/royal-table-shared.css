@@ -400,3 +400,19 @@ body.in-match #match #leave{min-height:clamp(26px,calc(var(--land-h)*.075),50px)
  body.in-match #match .turn-line{min-height:15px}
  .royal-view:is(.solo-layout,#match) :is(#table,#arena).royal-felt{--star-card-w:clamp(18px,min(14.8cqh,11cqw),100px)}
 }
+
+/* Stable native card buttons: the complete face is a single tap target.
+   Never shift a card under a finger; show a pending selection immediately. */
+.royal-view #handPanel #hand.royal-hand button.card{
+ touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ -webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+.royal-view #handPanel #hand.royal-hand button.card *{pointer-events:none}
+.royal-view #handPanel #hand.royal-hand button.card:active:not(:disabled){
+ outline:2px solid #fff1b1;outline-offset:-2px;filter:brightness(1.16)!important;translate:none!important
+}
+.royal-view #handPanel #hand.royal-hand button.card.is-pending:disabled{
+ outline:3px solid #ffdf73;outline-offset:-3px;filter:brightness(1.15) saturate(1.05)!important;
+ box-shadow:0 0 12px #ffcf6499!important;cursor:wait
+}
+.royal-view #handPanel #hand.royal-hand button.card:disabled:not(.is-pending){cursor:not-allowed}
