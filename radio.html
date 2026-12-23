@@ -350,7 +350,7 @@ section[aria-labelledby="highlight-title"] h4,section[aria-labelledby="classics-
         <div class="eyebrow">01 / THE LISTENING ROOM</div>
         <h2 class="section-title">Turn it up. Stay awhile.</h2><svg class="jazz-ornament" viewBox="0 0 600 65" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 32H240M360 32H600M40 32Q90 0 140 32T240 32M360 32Q410 0 460 32T560 32M40 32Q90 64 140 32T240 32M360 32Q410 64 460 32T560 32M260 32L300 5 340 32 300 60Z M280 32L300 17 320 32 300 47Z"/><circle cx="300" cy="32" r="5" fill="currentColor"/></svg>
         <p class="section-lead">The HBLE Radio rotation now features 15 tracks, opening with the Da Casso brand spotlight, followed by Swish - Bleezy ft. The HBLE BOYS DJ. CLASS MIX, Down on Craigville Beach, The Journey and Those Cape Cod Girls by Kelber and Greene Music and Broken Wings by Coltin Thorn, followed by HBLE music and collaborations. Love Her All The Time closes the rotation. Press Play once to enjoy the playlist in sequence, or turn on Shuffle for a different mix. Audio plays while this page stays open; this is not a 24/7 live broadcast.</p>
-        <section aria-labelledby="highlight-title" style="margin:1.5rem 0;padding:2rem;border:2px solid #cba65d;border-radius:18px;background:linear-gradient(125deg,#080808,#352716);color:#fff;text-align:center"><img src="/HBLE%20MASTER%20CROWN%20IMAGE.png" alt="HBLE crown" style="width:76px;height:76px;object-fit:contain"><p style="color:#e7c77b;letter-spacing:.15em">HBLE MUSIC · DECEMBER 2026</p><h3 id="highlight-title" style="color:#f4d58c">HIGHLIGHT SONG OF THE MONTH</h3><h4 style="font-size:clamp(2rem,6vw,3.5rem);color:#f4d58c">Swish - Bleezy ft. The HBLE BOYS DJ. CLASS MIX</h4><button id="highlight-play" type="button" style="background:#e7c77b;color:#15100a;border:0;border-radius:30px;padding:.85rem 1.5rem;font-weight:800;cursor:pointer">▶ Play Swish</button></section>
+        <section aria-labelledby="highlight-title" style="margin:1.5rem 0;padding:2rem;border:2px solid #cba65d;border-radius:18px;background:linear-gradient(125deg,#080808,#352716);color:#fff;text-align:center"><img src="/HBLE%20MASTER%20CROWN%20IMAGE.png" alt="HBLE crown" style="width:76px;height:76px;object-fit:contain"><p style="color:#e7c77b;letter-spacing:.15em">HBLE MUSIC · DECEMBER 2026</p><h3 id="highlight-title" style="color:#f4d58c">HIGHLIGHT SONG OF THE MONTH</h3><h4 style="font-size:clamp(2rem,6vw,3.5rem);color:#f4d58c">Swish - Bleezy ft. The HBLE BOYS DJ. CLASS MIX</h4><button id="highlight-play" type="button" style="background:#e7c77b;color:#15100a;border:0;border-radius:30px;padding:.85rem 1.5rem;font-weight:800;cursor:pointer">▶ Play Swish</button> <button id="highlight-download" class="hble-download" type="button" style="padding:.85rem 1.5rem;font-size:1rem;cursor:pointer;margin:.5rem .25rem 0" aria-label="Download Swish MP3">↓ Download Swish MP3</button></section>
         <div class="radio-grid">
           <div class="radio-left-stack">
           <section class="player" id="radio-player" aria-label="HBLE Radio music player">
@@ -540,7 +540,7 @@ section[aria-labelledby="highlight-title"] h4,section[aria-labelledby="classics-
       const songs=Array.from(document.querySelectorAll('.song'));
       const downloadCurrent=document.getElementById('download-current');
       // Downloads are restricted to HBLE originals; guest/collaborator songs stay streaming-only.
-      const downloadable=new Set([6,7,8,9,10,11]);
+      const downloadable=new Set([1,6,7,8,9,10,11]);
       function downloadName(track){
         return 'HBLE-'+track.title.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'')+'.mp3';
       }
@@ -643,6 +643,7 @@ section[aria-labelledby="highlight-title"] h4,section[aria-labelledby="classics-
       function skip(direction){pickNext(direction);loadTrack();playCurrent()}
       function selectTrack(i){if(i===index&&initialized){if(audio.paused)playCurrent();return}index=i;loadTrack();playCurrent()}
       document.getElementById('highlight-play').addEventListener('click',function(){selectTrack(1);});
+      document.getElementById('highlight-download').addEventListener('click',function(){requestDownload(1);});
       playBtn.addEventListener('click',function(){if(audio.paused)playCurrent(false);else pauseCurrent()});
       gateStart.addEventListener('click',function(){playCurrent(false)});
       gateClose.addEventListener('click',hideSoundGate);
