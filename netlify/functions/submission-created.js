@@ -36,6 +36,44 @@ exports.handler = async (event) => {
     musicDownloadUrl = 'https://hble.org/music-download.html?song=' + encodeURIComponent(song);
     subject = 'Your HBLE Music download — ' + song;
     message = 'Thank you for downloading <strong>' + escapeHtml(song) + '</strong>. We appreciate your support of HBLE Radio and independent creativity.';
+  } else if (formName === 'fashion-custom-tshirts') {
+    if (!validEmail) return { statusCode: 400, body: 'Missing inquiry email' };
+    const apiKey = process.env.RESEND_API_KEY;
+    const sender = process.env.HBLE_EMAIL_FROM;
+    if (!apiKey || !sender) return { statusCode: 503, body: 'Email service not configured' };
+    const fields = [
+      ['Name','name'], ['Email','email'], ['Phone','phone'], ['Shirt style','style'],
+      ['Color','color'], ['Sizes','sizes'], ['Total quantity','quantity'],
+      ['Print placement','placement'], ['Design details','design'], ['Artwork link','artwork-link'],
+      ['Needed by','needed-by'], ['Budget','budget']
+    ];
+    const details = fields.map(([label, key]) => label + ': ' + String(data[key] || '(not supplied)').slice(0, 2500)).join('\n');
+    const send = async (payload) => {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: sender, ...payload })
+      });
+      if (!response.ok) throw new Error('Email delivery rejected');
+    };
+    try {
+      await send({
+        to: ['bleezy@hble.org'],
+        reply_to: email,
+        subject: 'New HBLE Fashion custom T-shirt request',
+        text: 'A customer has requested a custom T-shirt quote.\n\n' + details + '\n\nReview the submission in Netlify Forms (fashion-custom-tshirts).'
+      });
+      await send({
+        to: [email],
+        subject: 'HBLE Fashion — Custom T-shirt request received',
+        text: 'Thank you for requesting a custom T-shirt quote from HBLE Fashion. We will review your idea and contact you about pricing, artwork and availability. No payment has been collected. THE HBLE TEAM | https://hble.org/fashion.html#custom-tshirts',
+        html: '<div style="background:#111;color:#f5efe4;padding:32px;font-family:Arial,sans-serif"><h1 style="color:#dfbd78">HBLE FASHION</h1><h2>Your custom T-shirt request is received.</h2><p>Thank you for sharing your vision with us. We will review your idea and contact you about pricing, artwork and availability. No payment has been collected.</p><p style="color:#dfbd78">THE HBLE TEAM</p><a style="color:#dfbd78" href="https://hble.org/fashion.html#custom-tshirts">HBLE Fashion</a></div>'
+      });
+      return { statusCode: 200, body: 'Custom T-shirt email notifications requested' };
+    } catch (error) {
+      console.error('HBLE fashion email: delivery request failed', error?.name || 'Unknown error');
+      return { statusCode: 502, body: 'Email delivery request failed' };
+    }
   } else if (formName === 'hble-project-inquiry') {
     if (!validEmail) {
       console.warn('HBLE email: invalid project inquiry email');
